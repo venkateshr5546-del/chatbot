@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7ff">
+  <title>SpeakSmart — English Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body data-page="{{ page }}">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/dashboard" data-nav="dashboard">
+        <span class="brand-mark"><i class="fa-solid fa-comments"></i></span>
+        <span>Speak<span class="brand-accent">Smart</span></span>
+      </a>
+      <div class="sidebar-label">YOUR SPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a href="/dashboard" data-nav="dashboard"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+        <a href="/chat" data-nav="chat"><i class="fa-solid fa-message"></i><span>AI Conversation</span></a>
+        <a href="/grammar" data-nav="grammar"><i class="fa-solid fa-spell-check"></i><span>Grammar Correction</span></a>
+        <a href="/vocabulary" data-nav="vocabulary"><i class="fa-solid fa-book-open"></i><span>Vocabulary Builder</span></a>
+        <a href="/improve" data-nav="improve"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Sentence Improvement</span></a>
+        <a href="/scenarios" data-nav="scenarios"><i class="fa-solid fa-masks-theater"></i><span>Conversation Scenarios</span></a>
+        <a href="/challenges" data-nav="challenges"><i class="fa-solid fa-bullseye"></i><span>Daily Challenges</span></a>
+        <a href="/progress" data-nav="progress"><i class="fa-solid fa-chart-line"></i><span>My Progress</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="/settings" data-nav="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        <div class="sidebar-tip">
+          <div class="tip-icon"><i class="fa-solid fa-lightbulb"></i></div>
+          <strong>Little by little</strong>
+          <p>Every conversation brings you closer to confidence.</p>
+        </div>
+        <div class="profile-mini"><span class="avatar avatar-student">Y</span><span><b>Your learning space</b><small>English practice</small></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="breadcrumb-label"><span>SpeakSmart</span><i class="fa-solid fa-chevron-right"></i><b id="pageTitle">Dashboard</b></div>
+        <div class="topbar-right">
+          <span class="level-pill"><i class="fa-solid fa-sparkles"></i><span id="levelPill">Beginner</span></span>
+          <a class="top-avatar" href="/settings" data-nav="settings" aria-label="Settings">Y</a>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-section" data-section="dashboard">
+          <div class="welcome-row">
+            <div><p class="eyebrow">YOUR ENGLISH JOURNEY</p><h1>Small steps, <span>big confidence.</span></h1><p class="subheading">A little practice today goes a long way. What would you like to work on?</p></div>
+            <div class="date-chip"><i class="fa-regular fa-calendar"></i><span id="todayDate"></span></div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-copy"><span class="hero-kicker"><i class="fa-solid fa-sun"></i> YOUR DAILY MOMENT</span><h2>Ready to find your<br>English-speaking flow?</h2><p>Start a friendly conversation and learn something new along the way.</p><a class="btn btn-light hero-btn" href="/chat" data-nav="chat">Start a conversation <i class="fa-solid fa-arrow-right"></i></a></div>
+            <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-bubble bubble-main"><i class="fa-solid fa-comment-dots"></i></div><div class="art-bubble bubble-small"><i class="fa-solid fa-volume-high"></i></div><div class="art-sparkle sparkle-one">✦</div><div class="art-sparkle sparkle-two">✦</div></div>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">YOUR MOMENTUM</p><h2>A snapshot of your progress</h2></div><a href="/progress" data-nav="progress" class="text-link">View progress <i class="fa-solid fa-arrow-right"></i></a></div>
+          <div class="stats-grid" id="dashboardStats"></div>
+          <div class="dashboard-bottom">
+            <div class="panel-card challenge-preview"><div class="panel-heading"><div><p class="eyebrow">TODAY'S FOCUS</p><h3>Daily challenges</h3></div><span class="round-icon lavender"><i class="fa-solid fa-bullseye"></i></span></div><div id="challengePreview" class="challenge-preview-body"></div><a href="/challenges" data-nav="challenges" class="text-link">See all challenges <i class="fa-solid fa-arrow-right"></i></a></div>
+            <div class="panel-card quick-practice"><div class="panel-heading"><div><p class="eyebrow">PICK UP A SKILL</p><h3>Quick practice</h3></div><span class="round-icon peach"><i class="fa-solid fa-bolt"></i></span></div><div class="quick-links">
+              <a href="/grammar" data-nav="grammar"><span class="quick-icon blue-soft"><i class="fa-solid fa-spell-check"></i></span><span><b>Check my grammar</b><small>Make every sentence clearer</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a href="/vocabulary" data-nav="vocabulary"><span class="quick-icon purple-soft"><i class="fa-solid fa-book-open"></i></span><span><b>Learn a new word</b><small>Grow your everyday vocabulary</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a href="/scenarios" data-nav="scenarios"><span class="quick-icon green-soft"><i class="fa-solid fa-masks-theater"></i></span><span><b>Try a real-life scenario</b><small>Practise with a friendly role-play</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div></div>
+          </div>
+        </section>
+
+        <section class="page-section" data-section="chat" hidden>
+          <div class="page-heading"><div><p class="eyebrow">PRACTISE AT YOUR PACE</p><h1>AI Conversation</h1><p class="subheading">Say what you want to say. Your friendly tutor is here to help.</p></div><button id="clearChat" class="btn btn-outline-soft"><i class="fa-regular fa-trash-can"></i> New conversation</button></div>
+          <div class="chat-layout">
+            <aside class="history-panel panel-card"><div class="history-title"><b>Recent conversations</b><i class="fa-solid fa-clock-rotate-left"></i></div><div id="historyList" class="history-list"><p class="muted small">Your conversations will appear here.</p></div><div class="level-select-inline"><label for="chatLevel">Your English level</label><select id="chatLevel" class="form-select form-select-sm"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div></aside>
+            <div class="chat-card panel-card">
+              <div class="chat-head"><div class="tutor-avatar"><i class="fa-solid fa-comments"></i><span></span></div><div><b>SpeakSmart Tutor</b><small><span class="status-dot"></span> Here to practise with you</small></div><button id="speakToggle" class="icon-button ms-auto" title="Toggle reading replies aloud"><i class="fa-solid fa-volume-high"></i></button></div>
+              <div id="chatMessages" class="chat-messages" aria-live="polite"><div class="message-row tutor-row"><div class="message-avatar"><i class="fa-solid fa-sparkles"></i></div><div class="message-content"><div class="message-bubble tutor-bubble">Hi there! I'm happy to practise English with you. What would you like to talk about today?<span class="message-time">Your friendly tutor</span></div></div></div></div>
+              <div class="typing-indicator" id="typingIndicator" hidden><span></span><span></span><span></span><small>SpeakSmart is thinking…</small></div>
+              <form id="chatForm" class="chat-composer"><button type="button" class="icon-button mic-button" id="micButton" aria-label="Speak your message"><i class="fa-solid fa-microphone"></i></button><label class="visually-hidden" for="chatInput">Your message</label><textarea id="chatInput" rows="1" maxlength="4000" placeholder="Write something in English…" required></textarea><button type="submit" class="send-button" aria-label="Send message"><i class="fa-solid fa-arrow-up"></i></button></form>
+              <div class="chat-foot"><span id="voiceNotice">Press the microphone to speak</span><span>Enter to send · Shift + Enter for a new line</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page-section" data-section="grammar" hidden>
+          <div class="page-heading"><div><p class="eyebrow">GROW WITH EVERY SENTENCE</p><h1>Grammar Correction</h1><p class="subheading">Get a clear, kind explanation and an example you can use.</p></div></div>
+          <div class="tool-layout"><div class="panel-card tool-form-card"><div class="tool-icon blue-soft"><i class="fa-solid fa-spell-check"></i></div><h2>Check a sentence</h2><p class="muted">Write a sentence and your AI tutor will help you understand it.</p><form id="grammarForm"><label for="grammarInput" class="form-label">Your sentence</label><textarea id="grammarInput" class="form-control" rows="5" maxlength="2000" placeholder="For example: She go to school every day." required></textarea><button class="btn btn-primary-gradient mt-3" type="submit">Check my grammar <i class="fa-solid fa-arrow-right"></i></button></form></div><div class="panel-card result-card" id="grammarResult"><div class="empty-result"><span class="round-icon lavender"><i class="fa-solid fa-wand-magic-sparkles"></i></span><h3>Your feedback will appear here</h3><p>Corrections are here to help you learn, not to judge.</p></div></div></div>
+        </section>
+
+        <section class="page-section" data-section="vocabulary" hidden>
+          <div class="page-heading"><div><p class="eyebrow">ONE WORD AT A TIME</p><h1>Vocabulary Builder</h1><p class="subheading">Discover words you can put to work in everyday conversations.</p></div><button id="newWordButton" class="btn btn-primary-gradient"><i class="fa-solid fa-shuffle"></i> Get a new word</button></div>
+          <div class="vocab-layout"><div class="word-card panel-card" id="wordCard"><div class="word-card-top"><span class="word-of-day"><i class="fa-solid fa-sun"></i> WORD TO GROW WITH</span><span id="wordLevel" class="difficulty-tag">Ready when you are</span></div><label class="tamil-option"><input id="includeTamil" type="checkbox"> Include Tamil meaning</label><div id="wordContent" class="word-content"><div class="empty-result"><span class="round-icon lavender"><i class="fa-solid fa-book-open"></i></span><h3>Your next word is waiting</h3><p>Choose “Get a new word” to learn something useful.</p></div></div></div>
+            <div class="panel-card saved-words-card"><div class="panel-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h3>Saved words</h3></div><span class="round-icon lavender"><i class="fa-solid fa-bookmark"></i></span></div><div id="savedWords"><p class="muted">Words you save will be collected here.</p></div></div></div>
+        </section>
+
+        <section class="page-section" data-section="improve" hidden>
+          <div class="page-heading"><div><p class="eyebrow">SAY IT WITH CONFIDENCE</p><h1>Sentence Improvement</h1><p class="subheading">Explore different ways to express your idea clearly and naturally.</p></div></div>
+          <div class="tool-layout"><div class="panel-card tool-form-card"><div class="tool-icon purple-soft"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h2>Give your sentence a lift</h2><p class="muted">Keep your meaning, find a more natural way to say it.</p><form id="improveForm"><label for="improveInput" class="form-label">Your sentence</label><textarea id="improveInput" class="form-control" rows="5" maxlength="2000" placeholder="For example: I am very happy to meet you." required></textarea><button class="btn btn-primary-gradient mt-3" type="submit">Improve my sentence <i class="fa-solid fa-arrow-right"></i></button></form></div><div class="panel-card result-card" id="improveResult"><div class="empty-result"><span class="round-icon peach"><i class="fa-solid fa-wand-magic-sparkles"></i></span><h3>Find your best way to say it</h3><p>Your corrected, natural, and professional versions will show up here.</p></div></div></div>
+        </section>
+
+        <section class="page-section" data-section="scenarios" hidden>
+          <div class="page-heading"><div><p class="eyebrow">PRACTISE FOR THE REAL WORLD</p><h1>Conversation Scenarios</h1><p class="subheading">Pick a situation and build confidence one reply at a time.</p></div></div>
+          <div id="scenarioPicker" class="scenario-grid"></div>
+          <div class="scenario-chat-wrap" id="scenarioChatWrap" hidden><div class="scenario-chat-header"><div><span class="eyebrow">ROLE-PLAY PRACTICE</span><h2 id="scenarioTitle"></h2></div><button id="exitScenario" class="btn btn-outline-soft">Choose another</button></div><div id="scenarioMessages" class="scenario-messages"></div><form id="scenarioForm" class="chat-composer"><button type="button" class="icon-button mic-button" id="scenarioMic" aria-label="Speak your message"><i class="fa-solid fa-microphone"></i></button><label class="visually-hidden" for="scenarioInput">Your reply</label><textarea id="scenarioInput" rows="1" maxlength="4000" placeholder="Your reply in English…" required></textarea><button type="submit" class="send-button" aria-label="Send reply"><i class="fa-solid fa-arrow-up"></i></button></form></div>
+        </section>
+
+        <section class="page-section" data-section="challenges" hidden>
+          <div class="page-heading"><div><p class="eyebrow">A FRESH START EACH DAY</p><h1>Daily Challenges</h1><p class="subheading">Small, achievable activities that make practice a habit.</p></div><div class="challenge-date-chip"><i class="fa-regular fa-calendar"></i><span id="challengeDate"></span></div></div>
+          <div class="challenge-progress panel-card"><div><span class="eyebrow">TODAY'S COMPLETION</span><h2><span id="challengeCount">0</span> of 5 challenges</h2></div><div class="progress-track"><div id="challengeProgressBar" class="progress-fill"></div></div><span id="challengePercent" class="challenge-percent">0%</span></div>
+          <div id="challengeList" class="challenge-list"></div>
+        </section>
+
+        <section class="page-section" data-section="progress" hidden>
+          <div class="page-heading"><div><p class="eyebrow">NOTICE HOW FAR YOU'VE COME</p><h1>My Progress</h1><p class="subheading">Every conversation, new word, and brave attempt counts.</p></div></div>
+          <div class="stats-grid progress-stats" id="progressStats"></div>
+          <div class="panel-card progress-note"><span class="round-icon lavender"><i class="fa-solid fa-heart"></i></span><div><h3>Progress is personal</h3><p>Your practice history is saved in this browser app's local database. Keep showing up for yourself — fluency grows through small, regular steps.</p></div></div>
+        </section>
+
+        <section class="page-section" data-section="settings" hidden>
+          <div class="page-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h1>Settings</h1><p class="subheading">Choose how your tutor supports your English journey.</p></div></div>
+          <div class="panel-card settings-card"><div class="settings-icon"><i class="fa-solid fa-graduation-cap"></i></div><h2>Your English level</h2><p class="muted">Your tutor will adapt vocabulary and explanations to this level.</p><form id="settingsForm"><label for="settingsLevel" class="form-label">Current level</label><select id="settingsLevel" class="form-select"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select><button class="btn btn-primary-gradient mt-3" type="submit">Save my level</button><span id="settingsStatus" class="settings-status" role="status"></span></form></div>
+          <div class="panel-card privacy-card"><i class="fa-solid fa-shield-halved"></i><div><b>Your privacy matters</b><p>AI requests are sent from the Flask server. API keys stay in your local environment file and are never sent to the browser.</p></div></div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>Made for curious minds <i class="fa-solid fa-heart"></i></span><span>Speak a little more every day.</span></footer>
+    </main>
+  </div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" aria-live="polite"></div>
+  <script>window.SPEAKSMART_SCENARIOS = {{ scenarios|tojson }};</script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/voice.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
